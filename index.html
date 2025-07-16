@@ -1,0 +1,729 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Construyendo con la IA de Google - Flutter Web Codelab: Multi-modalidad</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/codelab-elements-tmp/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="buildwithai-flutter"
+                  title="Construyendo con la IA de Google - Flutter Web Codelab: Multi-modalidad"
+                  environment="web"
+                  feedback-link="https://romanjustcodes.web.app">
+    
+      <google-codelab-step label="Resumen" duration="0">
+        <h2 is-upgraded>¡Bienvenido al emocionante mundo de Gemini y Flutter Web!</h2>
+<h2 is-upgraded>NOTA: ESTE NO ES UN CODELAB PARA PRINCIPIANTES</h2>
+<p>Si buscas contenido más para principiantes, visita algunos de mis otros codelabs <a href="https://romanjustcodes.web.app/#/workshops" target="_blank">aquí</a>. Si aceptas el desafío, entonces procede.</p>
+<p>Esta es una serie de codelabs centrada en Flutter y Gemini, en la que aprenderás lo siguiente:</p>
+<ul>
+<li>Construir diseños en Flutter</li>
+<li>Gestión de estado usando Riverpod</li>
+<li>Integración de Gemini: cómo potenciar tus aplicaciones web de Flutter usando el poder de la IA</li>
+<li>Aprovechar las capacidades multimodales de Gemini</li>
+<li>Usar el SDK de Firebase AI Logic para Flutter</li>
+<li>Construir aplicaciones Flutter usando Firebase Studio</li>
+</ul>
+<p>La imagen de abajo es una captura de pantalla de lo que construiremos durante esta sesión, así que síguenos:</p>
+<p class="image-container"><img alt="App" src="img/3f2b1e3944e6d88d.png"></p>
+<h2 is-upgraded>Requisitos previos:</h2>
+<ul>
+<li>Crear una cuenta en <a href="https://firebase.studio/" target="_blank">Firebase Studio</a></li>
+<li>Crear una cuenta en <a href="https://firebase.google.com/" target="_blank">Firebase</a></li>
+<li>Conocimientos básicos de <a href="https://flutter.dev/" target="_blank">Flutter</a></li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Crear una cuenta de Firebase" duration="0">
+        <p>Visita el sitio web de <a href="https://firebase.google.com/" target="_blank">Firebase</a> antes de seguir con los siguientes pasos.</p>
+<p>Firebase es una plataforma de desarrollo de aplicaciones que fue adquirida por Google. Su principal objetivo es facilitar y acelerar la creación de aplicaciones móviles y web de alta calidad, ayudando a los desarrolladores a construir, crecer y monetizar sus productos sin tener que gestionar una infraestructura de backend compleja desde cero.</p>
+<h2 is-upgraded>NOTA: debes tener una correo de Gmail para crear tu cuenta de Firebase Studio y Firebase. Utiliza la misma cuenta para ambas herramientas.</h2>
+<p>Una vez en Firebase, crea un proyecto de cero - haz click en <strong>Get started with a Firebase project</strong> (si es tu primera vez visitando), sino selecciona la opción <strong>Create a Firebase Project</strong> para crear un nuevo proyecto:</p>
+<p class="image-container"><img alt="App" src="img/2e3f233e1a2a26fd.png"></p>
+<p>Crea el proyecto de Firebase con un nombre distintivo a lo que vamos a construir, por ejemplo <strong>firebase-ai-pictionary</strong>:</p>
+<p class="image-container"><img alt="App" src="img/4a3b85d332f003f5.png"></p>
+<p>Puedes dejar habilitada la opción de usar la asistencia de la IA a través de Gemini en tu proyecto de Firebase - haz click en <strong>Continue</strong>:</p>
+<p class="image-container"><img alt="App" src="img/d2ee5c7a8882570c.png"></p>
+<p>(OPCIONAL) Puedes habilitar Google Analytics o lo puedes hacer luego - haz click en <strong>Create project</strong> para crear el proyecto:</p>
+<p class="image-container"><img alt="App" src="img/e3f6057e1187cf80.png"></p>
+<p>Se toma unos segundos crear el proyecto Firebase en la nube de Google, así que sé paciente:</p>
+<p class="image-container"><img alt="App" src="img/8fd0cdbd3b311a3f.png"></p>
+<p>Una vez creado el proyecto, haz click en <strong>Continue</strong>:</p>
+<p class="image-container"><img alt="App" src="img/e7c88ead652dd6c6.png"></p>
+<p>Con el proyecto ya creado, puedes navegar a través de todas las opciones que tienes disponible en Firebase. Por ahora no usaremos el chat de Gemini, asi que puedes cerrar ese panel:</p>
+<p class="image-container"><img alt="App" src="img/7cf60260916b3e64.png"></p>
+<p>Procede a las opciones en el panel izquierdo de Firebase, y encuentra la opción de <strong>AI Logic</strong>; si no es visible de inmediato, puedes expandir el panel de AI y encontrarlo debajo:</p>
+<p class="image-container"><img alt="App" src="img/d09b429ec0af978d.png"></p>
+<p>Selecciona la opción de <strong>AI Logic</strong> y haz click en la opción <strong>Get Started</strong> para iniciar el proceso de activación de las funcionalidades de IA de Firebase: a través de Firebase AI Logic:</p>
+<p class="image-container"><img alt="App" src="img/5826e66ba2cca1b3.png"></p>
+<p>Se presentan dos opciones: <strong>Gemini Developer API</strong> y <strong>Vertex AI Gemini API</strong>, pero no importa cual escojas, ambas te permiten acceder los modelos de lenguage largo de Gemini y Imagen, entre otras opciones. La diferencia es que el <strong>Gemini Developer API</strong> es para desarrollo e iniciar sin costo alguno y experimentar con tus proyectos antes de llevarlos a producción. Ya una vez en producción, se sugiere utilizar el <strong>Vertex AI Gemini API</strong> donde tendrás un servicio de grado empresarial de alta calidad, bajo un modelo de &#34;pay-as-you-go&#34; o pago por uso.</p>
+<p>Selecciona <strong>Gemini Developer API</strong> y haz click en <strong>Get started with this API</strong>:</p>
+<p class="image-container"><img alt="App" src="img/ea76b6e5b6762975.png"></p>
+<p>Haz click en <strong>Enable</strong> para habilitar el API:</p>
+<p class="image-container"><img alt="App" src="img/cce5112024e97380.png"></p>
+<p>En este paso, selecciona el icono de <strong>Flutter</strong> donde se muestran los pasos para cómo configurar tu app de Flutter con Firebase y acceder el Firebase AI Logic desde tu código. Estos pasos los completaremos más adelante.</p>
+<p class="image-container"><img alt="App" src="img/356b4fe8be6d189b.png"></p>
+<p>Continua al siguiente paso y hac click en <strong>Continue</strong> para concluir el proceso:</p>
+<p class="image-container"><img alt="App" src="img/a918363f9cf52a50.png"></p>
+<p>La sección de Firebase AI Logic debe verse de esta manera:</p>
+<p class="image-container"><img alt="App" src="img/66ff97c25121d77a.png"></p>
+<p>Una vez habilidado el Firebase AI Logic, procedamos a crear nuestro proyecto en Firebase Studio.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Crear una cuenta en Firebase Studio" duration="0">
+        <p>Firebase Studio es una plataforma que acelera todo el ciclo de vida de desarrollo de aplicaciones, utilizando agentes de IA. Permite a los desarrolladores construir backends, frontends y aplicaciones móviles, todo desde un único lugar.</p>
+<p>Visita el sitio web de <a href="https://firebase.studio/" target="_blank">Firebase Studio</a> antes de seguir con los siguientes pasos.</p>
+<p class="image-container"><img alt="App" src="img/56645ec03dc28ce.png"></p>
+<p>Haz click en el botón &#34;Get Started&#34; para continuar.</p>
+<h2 is-upgraded>NOTA: debes tener una correo de Gmail para crear tu cuenta de Firebase Studio y Firebase. Utiliza la misma cuenta para ambas herramientas.</h2>
+<p>En la página de bienvenida, se muestran los diferentes templates disponibles para crear proyectos en Firebase Studio, entre ellos <strong>Flutter</strong>. Selecciona el ícono de Flutter para crear un projecto.</p>
+<p class="image-container"><img alt="App" src="img/486bbdce9cfe595.png"></p>
+<p>Ahora crea un <strong>workspace</strong> con un nombre apropiado relacionado con el proyecto que vamos a crear. En este caso le llamamos <strong>ai-pictionary</strong>. Un workspace es tu área de trabajo principal para un proyecto de aplicación completo dentro de la plataforma Firebase Studio.</p>
+<p class="image-container"><img alt="App" src="img/d2d7f88f96c41427.png"></p>
+<p>Firebase Studio se toma unos segundos creando tu workspace en la nube de Google, así que sé paciente:</p>
+<p class="image-container"><img alt="App" src="img/ef49f5f5b5ae6cf8.png"></p>
+<p>Una vez creado el workspace, Firebase Studio inicia con un proyecto de Flutter con el usual template <strong>Counter</strong>, utilizando un ambiente similar a Visual Studio Code, pero en la nube. Puedes notar que tienes también la opción de visualizar tu aplicación de Flutter en un emulador para <strong>Web</strong> y para <strong>Android</strong>.</p>
+<p class="image-container"><img alt="App" src="img/afa22c9670c41be8.png"></p>
+<h2 is-upgraded>Instalar las dependencias</h2>
+<p>Estaremos instalando las siguientes dependecias / paquetes:</p>
+<ul>
+<li>Para manejo de estado, utilizaremos <a href="https://pub.dev/packages/flutter_riverpod" target="_blank">flutter_riverpod</a></li>
+<li>Para la integración de Gemini a través del Firebase AI Logic, utilizaremos <a href="https://pub.dev/packages/firebase_ai" target="_blank">firebase_ai</a> al igual que los paquetes Firebase Core y Firebase Authentication para poder acceder a Firebase, y utilizaremos tambien el SDK de FlutterFire y su interface de línea de comando (CLI).</li>
+<li>Para el paquete de dibujo con líneas, utilizaremos <a href="https://pub.dev/packages/finger_painter" target="_blank">finger_painter</a>, un paquete simple para dibujar que te permite usar los dedos o el ratón para dibujar en la pantalla, con diferentes tipos de brocha entre otras opciones.</li>
+</ul>
+<p>Para eso vamos a necesitar abrir una ventana de terminal o línea de comando, haciendo click en el ícono de menú -&gt; Terminal -&gt; New Terminal:</p>
+<p class="image-container"><img alt="App" src="img/5d06bc6e8e920b24.png"></p>
+<p>Una vez habilitada la terminal, iniciamos el proceso activando el <strong>flutterfire_cli</strong> utilizando el siguiente comando:</p>
+<pre><code language="language-dart" class="language-dart">dart pub global activate flutterfire_cli 
+
+</code></pre>
+<p class="image-container"><img alt="App" src="img/770269709083ee1b.png"></p>
+<p>Una vez terminado el proceso de activación del FlutterFire CLI, procede con la configuración al correr el comando <code>flutterfire configure</code> y la opción <strong>–project=</strong> y el ID del proyecto creado en Firebase:</p>
+<pre><code language="language-dart" class="language-dart">flutterfire configure --project=&lt;PROJECT_ID&gt;
+
+</code></pre>
+<p class="image-container"><img alt="App" src="img/a96473076b765829.png"></p>
+<p>Si te pide acceso al Google Cloud durante el proceso de autenticación, haz click en &#34;Allow this workspace to authenticate &amp; access Google Cloud resources using my Google Account&#34; y después haz click en &#34;Grant Access&#34; para proceder:</p>
+<p class="image-container"><img alt="App" src="img/cd6afd4be0ed6cc.png"></p>
+<p>Asegúrate de que la misma cuenta que se utilizó para crear el proyecto de Firebase y crear la cuenta de Firebase Studio es la misma que se seleccione durante el proceso de autenticacion. Selecciona la cuenta:</p>
+<p class="image-container"><img alt="App" src="img/210c2f0dde77305a.png"></p>
+<p>Procede con el proceso de conectar tu proyecto de Firebase Studio con el proyecto de Firebase. Sigue los pasos mostrados en la terminal utilizando el teclado; el primer prompt pregunta las plataformas que queremos soportar. En este caso sólo nos interesa <strong>android</strong> y <strong>web</strong>. Presiona la tecla <strong>Enter</strong> para continuar:</p>
+<p class="image-container"><img alt="App" src="img/cde8e9eb30e64140.png"></p>
+<p>Una vez el proceso de conección termina, verás que se ha creado un archivo llamado <strong>firebase_options</strong> al igual que otros archivos de configuración, los cuales permiten conectarse a tu proyecto de Firebase con la configuración requerida. Estos archivos se utilizarán luego.</p>
+<p class="image-container"><img alt="App" src="img/4b5d25a04a75a016.png"></p>
+<p>Para este proyecto vamos a necesitar una imagen de fondo para dibujar, asi que necesitaremos importarla al proyecto y configurar el archivo <strong>pubspec.yaml</strong> para que nuestro proyecto de Flutter sepa cómo encontrarla.</p>
+<p>Descarga <a href="https://raw.githubusercontent.com/romanejaquez/recyclingvin-assets/main/badges/bgimg.png" target="_blank">este archivo de imagen</a> a nuestro entorno local primero. Esta imagen no es más que un cuadrado blanco (si tienes la tuya propia, aún mejor), pero asegúrate de llamarla <strong>bgimg.png</strong> o algo que puedas añadir fácilmente en el código.</p>
+<p>Añade esta imagen a tu proyecto en el nivel raíz dentro de una carpeta llamada <strong>assets</strong>, así:</p>
+<p class="image-container"><img alt="App" src="img/52f51ef8902352cf.png"></p>
+<p>Actualiza tu archivo <strong>pubspec.yaml</strong> para añadir la capacidad de acceder a los assets locales dentro de nuestra aplicación, así:</p>
+<p class="image-container"><img alt="App" src="img/bea2bb7a88be0342.png"></p>
+<p>Todo debe verse como en la imagen debajo:</p>
+<p class="image-container"><img alt="App" src="img/f8a4a7bf4be9d8f2.png"></p>
+<p>Una vez configurado tu proyecto y conectado a Firebase, procede a instalar las dependencias requeridas por Flutter.</p>
+<p>You can install them by running the following command in the command line:</p>
+<pre><code language="language-dart" class="language-dart">flutter pub add finger_painter flutter_riverpod firebase_core firebase_auth firebase_ai
+
+</code></pre>
+<p class="image-container"><img alt="App" src="img/e000c0f6f63b4703.png"></p>
+<p>Si deseas, a manera de verificar que todo está creado correctamente, puedes volver a visitar el proyecto de Firebase y verificar de que Firebase Studio hizo el enlace correctamente entre el proyecto de Flutter con el proyecto de Firebase, regresando a Firebase y haciendo click en &#34;AI Logic&#34; y viendo que el proyecto de Flutter (con las dos plataformas seleccionadas - <strong>android</strong> y <strong>web</strong>) fue creado exitosamente.</p>
+<p class="image-container"><img alt="App" src="img/8c365bcd7be47128.png"></p>
+<p>Con las dependencias instaladas y el proyecto en funcionamiento, ¡procedamos!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Construyendo la App" duration="0">
+        <p>A continuación, se presenta un breve esquema de lo que abordaremos desde la perspectiva de la composición de widgets:</p>
+<p class="image-container"><img alt="App" src="img/6931c5792fa0f61d.png"></p>
+<p>Como sabes, todo en Flutter es un widget, y Flutter te da control total sobre lo que puede considerarse un widget y cómo pintarlo en la pantalla. ¡Eres dueño de cada píxel! Aquí es donde Flutter brilla.</p>
+<h2 is-upgraded>Add the root app widget</h2>
+<p>Comencemos por establecer la estructura inicial de la aplicación. Empezaremos creando el widget raíz de la aplicación.</p>
+<p>Navega a tu proyecto y comienza eliminando todo de tu archivo  <strong>main.dart</strong>.</p>
+<h2 is-upgraded>Para simplificar y para los fines de este codelab, nos concentraremos solo en el archivo main.dart, por lo que todos los widgets se añadirán aquí. Sin embargo, como buena práctica, cada widget debería vivir en su propio archivo: ¡un punto a considerar!</h2>
+<p><strong>NOTA</strong>: A medida que ensamblamos la aplicación, es posible que recibas errores temporales, ¡no te preocupes! Esto es parte del proceso de construcción y las cosas deberían encajar a medida que avanzamos. ¡Sigue adelante!</p>
+<p>Añade las importaciones junto con el widget de la aplicación raíz, llamado <strong>GeminiTempApp</strong>:</p>
+<pre><code language="language-dart" class="language-dart">import &#39;dart:convert&#39;;
+import &#39;package:flutter/material.dart&#39;;
+import &#39;package:flutter/services.dart&#39;;
+import &#39;package:finger_painter/finger_painter.dart&#39;;
+import &#39;package:flutter_riverpod/flutter_riverpod.dart&#39;;
+import &#39;package:firebase_core/firebase_core.dart&#39;;
+import &#39;package:firebase_auth/firebase_auth.dart&#39;;
+import &#39;package:firebase_ai/firebase_ai.dart&#39;;
+import &#39;package:myapp/firebase_options.dart&#39;;
+import &#39;dart:ui&#39; as ui;
+
+// widget raíz
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // initializar Firebase
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(const ProviderScope(child: GeminiPictionaryApp()));
+}
+
+</code></pre>
+<p>Comenzamos ejecutando el código <strong>WidgetsFlutterBinding.ensureInitialized();</strong> el cual es crucial para asegurar que los servicios de binding de Flutter estén inicializados antes de ejecutar la aplicación.</p>
+<p>Después, inicializamos <strong>Firebase</strong> utilizando <strong>Firebase.initializeApp()</strong>, pasándole la configuración generada por el FlutterFire CLI usando <strong>DefaultFirebaseOptions.currentPlatform</strong>.</p>
+<p>Fíjate cómo el widget raíz <strong>GeminiPictionaryApp</strong> está envuelto dentro de un <strong>ProviderScope</strong>. Esto lo proporciona Riverpod y es lo que facilitará la creación de un alcance alrededor de nuestra aplicación para que podamos implementar una solución de gestión de estado utilizando Riverpod.</p>
+<h2 is-upgraded>Añade el widget principal GeminiPictionaryApp</h2>
+<p>Procede a crear el andamiaje para el widget raíz <strong>GeminiPictionaryApp</strong>, que debe devolver como hijo un widget <strong>MaterialApp</strong> (que envuelve todo el estilo Material) y el widget principal que encapsula toda la funcionalidad, que se llamará <strong>GeminiPictionaryHome</strong>, así:</p>
+<pre><code language="language-dart" class="language-dart">// resto del código omitido para brevedad
+
+class GeminiPictionaryApp extends StatelessWidget {
+  const GeminiPictionaryApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: GeminiPictionaryHome(),
+    );
+  }
+}
+
+
+</code></pre>
+<p>El <strong>GeminiPictionaryHome</strong> encapsulará la funcionalidad principal de esta aplicación, que será una especie de aplicación web &#34;estilo Pictionary&#34;, donde los usuarios dibujarán cualquier imagen con su ratón o dedos, para luego enviarla a Gemini como parte de sus capacidades multimodales y así adivinar qué dibujó el usuario.</p>
+<p>Esta aplicación contendrá lo siguiente:</p>
+<ul>
+<li>Un widget raíz <strong>Scaffold</strong> que envolverá todos los widgets hijos.</li>
+<li>Como hijo directo del <strong>Scaffold</strong>, un widget <strong>Center</strong> que encapsula un widget <strong>Column</strong>, ya que queremos disponer nuestros widgets de forma vertical.</li>
+<li>Este widget será un simple <strong>StatelessWidget</strong>, sin embargo, encapsulará tres widgets que se comunicarán entre sí de forma desacoplada: <ul>
+<li>una superficie de dibujo donde la gente pintará (<strong>PaintingSurface</strong>)</li>
+<li>un conjunto de controles para activar la validación y limpieza del lienzo de dibujo (<strong>PaintingValidationControls</strong>)</li>
+<li>un widget que muestra el resultado, además de una miniatura de la imagen dibujada (<strong>PaintingValidator</strong>)</li>
+</ul>
+</li>
+</ul>
+<p>Añade el siguiente código debajo del existente:</p>
+<pre><code language="language-dart" class="language-dart">// resto del código omitido para brevedad
+
+class GeminiPictionaryHome extends StatelessWidget {
+  const GeminiPictionaryHome({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Scaffold(
+      body: const Center(
+        child: Column(
+          children: [
+
+            // painting surface aquí
+
+            // painting validation controls aquí
+
+            // painting validator aquí
+          ] 
+        ) 
+      )
+    );
+  }
+}
+
+</code></pre>
+<h2 is-upgraded>A PARTIR DE ESTE PUNTO, NOS CENTRAREMOS EN LOS WIDGETS HIJOS DENTRO DE LA COLUMNA</h2>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Añadiendo un AppBar" duration="0">
+        <p>Comencemos desde arriba y añadamos un widget <strong>AppBar</strong> más distintivo a nuestro widget <strong>GeminiPictionaryHome</strong>. Establece la propiedad appBar de nuestro <strong>Scaffold</strong> principal y añade un widget <strong>AppBar</strong>:</p>
+<pre><code language="language-dart" class="language-dart">// dentro del Scaffold de GeminiPictionaryHome
+// establece la propiedad **appBar** a esto:
+
+appBar: AppBar(
+  backgroundColor: Colors.white,
+  elevation: 0,
+  centerTitle: true,
+  title: const Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(Icons.collections, color: Colors.purple),
+      SizedBox(width: 16),
+      Text(&#39;Pictionary!&#39;, style: TextStyle(color: Colors.purple))
+    ],
+  ),
+),
+
+</code></pre>
+<p>Confirma que puedes ver la barra de la aplicación como se muestra a continuación y luego procede:</p>
+<p class="image-container"><img alt="App" src="img/2b397036af49fe36.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Añade el widget PaintingSurface" duration="0">
+        <p class="image-container"><img alt="App" src="img/d09533cb4989236e.png"></p>
+<p>Aquí es donde ocurre la mayor parte de la diversión; la superficie de dibujo la proporciona nuestro paquete importado <strong>finger_painter</strong>, que nos permitirá pintar con el dedo o el ratón y dibujar sobre una superficie blanca, a partir de la cual generaremos una imagen que podremos enviar a Gemini como parte de sus capacidades multimodales.</p>
+<p>Necesitaremos usar la imagen importada anteriormente para rellenar nuestro lienzo con un fondo blanco, ya que <strong>finger_painter</strong> carece de esta capacidad.</p>
+<p>Comencemos añadiendo un proveedor que encapsule un <strong>PainterController</strong>, el cual proporciona las capacidades subyacentes a nuestra superficie de dibujo de <strong>finger_painter</strong>, así:</p>
+<pre><code language="language-dart" class="language-dart">final painterControllerProvider = Provider&lt;PainterController&gt;((ref) {
+  return PainterController()
+    ..setPenType(PenType.paintbrush)
+    ..setStrokeColor(Colors.black)
+    ..setMinStrokeWidth(3)
+    ..setMaxStrokeWidth(10)
+    ..setBlurSigma(0.0)
+    ..setBlendMode(ui.BlendMode.srcOver);
+});
+
+</code></pre>
+<p>Este <strong>painterControllerProvider</strong> proporciona un <strong>PainterController</strong> con las siguientes opciones:</p>
+<ul>
+<li>un tipo de lápiz <strong>paintbrush</strong></li>
+<li>un trazo negro</li>
+<li>un trazo mínimo y máximo de 3 y 10 respectivamente</li>
+<li>un sigma de desenfoque (blur sigma) de 0</li>
+<li>un modo de mezcla (blend mode) de <strong>srcOver</strong></li>
+</ul>
+<p>Con eso en su lugar, procede ahora a añadir el andamiaje / widget de marcador de posición dentro de nuestro widget <strong>GeminiPictionaryHome</strong>, como el primer hijo de su widget <strong>Column</strong> (elimina el comentario que dice <code>painting surface aquí</code>) y añade <strong>PaintingSurface</strong>, así:</p>
+<pre><code language="language-dart" class="language-dart">// dentro de los hijos de la Columna de GeminiPictionaryHome...
+PaintingSurface();
+
+</code></pre>
+<p>Ahora, procede a crear un widget <strong>ConsumerStatefulWidget</strong> que desarrolle el widget PaintingSurface. Lo estamos haciendo como un <strong>ConsumerStatefulWidget</strong> ya que será un <strong>StatefulWidget</strong> con capacidades de consumo para recuperar dependencias de gestión de estado a través de su referencia <strong>Ref</strong> proporcionada:</p>
+<pre><code language="language-dart" class="language-dart">class PaintingSurface extends ConsumerStatefulWidget {
+  const PaintingSurface({super.key});
+
+  @override
+  ConsumerState&lt;PaintingSurface&gt; createState() =&gt; _PaintingSurfaceState();
+}
+
+class _PaintingSurfaceState extends ConsumerState&lt;PaintingSurface&gt; {
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container();
+  }
+}
+
+</code></pre>
+<p>Desde dentro del widget <strong>PaintingSurface</strong>, nos gustaría obtener una referencia al controlador del pintor para realizar algunas inicializaciones.</p>
+<p>Dentro del <strong>_PaintingSurfaceState</strong>, en la parte superior de la clase de estado, añade una referencia al <strong>PainterController</strong>, así:</p>
+<pre><code language="language-dart" class="language-dart">// en la parte superior de la clase _PaintingSurfaceState:
+
+late PainterController painterController;
+
+</code></pre>
+<p>En cuanto al proceso de inicialización, dentro del método <strong>initState</strong>, añade un nuevo método auxiliar llamado <strong>initializePainterController</strong>.</p>
+<pre><code language="language-dart" class="language-dart">// dentro de initState()
+// añade esta línea debajo de la llamada a super.initState()
+
+initializePainterController();
+
+</code></pre>
+<p>Crea el método faltante con las siguientes características:</p>
+<ul>
+<li>decóralo con la palabra clave <strong>async</strong></li>
+<li>obtén una referencia a la instancia de <strong>PainterController</strong> proporcionada por el proveedor correspondiente llamado <strong>painterControllerProvider</strong>; asígnala a nuestra referencia late</li>
+<li>lee la imagen de fondo local de los assets (la importada anteriormente) como una secuencia de bytes como una instancia de <strong>ByteData</strong></li>
+<li>establece esta imagen, ya como una secuencia de bytes, como el fondo de nuestro controlador de pintor</li>
+</ul>
+<p>Copia el método completo como se muestra a continuación:</p>
+<pre><code language="language-dart" class="language-dart">// añade este método dentro de la clase _PaintingSurfaceState
+
+void initializePainterController() async {
+  painterController = ref.read(painterControllerProvider);
+  ByteData bgImg = await rootBundle.load(&#39;assets/bgimg.png&#39;);
+  painterController.setBackgroundImage(bgImg.buffer.asUint8List());
+}
+
+</code></pre>
+<p>Procedamos a la parte principal. Dentro del método <strong>build</strong> de nuestro widget <strong>_PaintingSurfaceState</strong>, devuelve una instancia de nuestro widget <strong>Painter</strong>, pasándole el controlador <strong>painterController</strong>, con un color de fondo blanco, un hijo <strong>ColoredBox</strong> de color blanco, y como sus dimensiones, que tenga 300 píxeles de alto y que coincida con el ancho de la superficie de renderizado, así:</p>
+<pre><code language="language-dart" class="language-dart">// dentro del método build, reemplaza el marcador de posición
+// Container existente con una instancia de Painter:
+
+return Painter(
+  controller: painterController,
+  backgroundColor: Colors.white,
+  size: Size(
+    MediaQuery.sizeOf(context).width, 300,
+  ),
+  child: const ColoredBox(color: Colors.white),
+);
+
+</code></pre>
+<p>Tu aplicación debería verse así después de ensamblar todas las piezas correctamente:</p>
+<p class="image-container"><img alt="App" src="img/d1c61829a2845787.gif"></p>
+<p>¿Listo para pasar al siguiente paso? ¡Entonces procedamos!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Añade el widget PaintingValidationControls" duration="0">
+        <p class="image-container"><img alt="App" src="img/e71cc7603e5ed8f.png"></p>
+<p>Añadamos un widget que nos permita activar la validación de la imagen dibujada, así como limpiar la superficie de dibujo para que podamos dibujar otra imagen y empezar de nuevo.</p>
+<p>De vuelta en nuestro <strong>GeminiPictionaryHome</strong>, como otro hijo del widget <strong>Column</strong> principal, justo debajo del widget <strong>PaintingSurface</strong> recién añadido, agreguemos el nombre del widget stub llamado <strong>PaintingValidationControls</strong>, así:</p>
+<pre><code language="language-dart" class="language-dart">// debajo del widget PaintingSurface existente, añade esto:
+
+PaintingValidationControls(),
+
+</code></pre>
+<p>Este widget encapsulará dos widgets <strong>ElevatedButton</strong> dentro de un <strong>Row</strong> para una disposición horizontal de los controles. Cada widget <strong>ElevatedButton</strong> tendrá una funcionalidad específica:</p>
+<ul>
+<li>el botón con la etiqueta <strong>Validar Imagen</strong> debería activar el flujo de trabajo de validación. Capturará la imagen dibujada en la superficie de pintura y la enviará a Gemini.</li>
+<li>el botón con la etiqueta *<strong>Borrar</strong> limpiará el lienzo de dibujo y también restablecerá algunos valores para permitir al usuario volver a dibujar algo en el lienzo.</li>
+</ul>
+<p>El widget <strong>PaintingValidationControls</strong> extiende <strong>ConsumerWidget</strong> porque más adelante lo usaremos para localizar un servicio que encapsule la funcionalidad de validación y limpieza para nosotros. Volveremos para rellenar los huecos más tarde. Por ahora, añade la siguiente clase a tu código, como se muestra a continuación:</p>
+<pre><code language="language-dart" class="language-dart">class PaintingValidationControls extends ConsumerWidget {
+  const PaintingValidationControls({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          ElevatedButton.icon(
+            onPressed: () {
+              // validar imagen
+            },
+            icon: const Icon(Icons.image),
+            label: const Text(&#39;Validar Imagen&#39;)
+          ),
+          const SizedBox(width: 24),
+          ElevatedButton.icon(
+            icon: const Icon(Icons.clear),
+            onPressed: () {
+              // borrar area de dibujo
+            }, 
+            label: const Text(&#39;Borrar&#39;)
+          )
+        ],
+      ),
+    );
+  }
+}
+
+</code></pre>
+<p>Confirma que puedes ver los botones (no funcionales por el momento) debajo del área de la superficie de dibujo, como se muestra a continuación. Luego, procede al siguiente paso:</p>
+<p class="image-container"><img alt="App" src="img/d39037f9f881edc9.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Un Breve Resumen sobre la Multimodalidad de Gemini" duration="0">
+        <h2 is-upgraded>¿Qué es la IA Multimodal?</h2>
+<p>Los modelos multimodales pueden procesar una amplia variedad de entradas, incluyendo texto, imágenes y audio, como prompts, y convertir esos prompts en diversas salidas, no solo el tipo de fuente.</p>
+<h2 is-upgraded>¿Qué es un ejemplo de IA multimodal?</h2>
+<p>Un modelo multimodal es un modelo de ML (aprendizaje automático) capaz de procesar información de diferentes modalidades, incluyendo imágenes, videos y texto. En este ejemplo, el modelo multimodal de Google, Gemini, puede recibir una imagen dibujada por el usuario e interpretar qué es el dibujo, sin importar qué tan bien esté dibujado, y responder en consecuencia.</p>
+<p class="image-container"><img alt="App" src="img/bbdf4cae2b90af62.png"></p>
+<p>Para más información, visita <a href="https://cloud.google.com/use-cases/multimodal-ai" target="_blank">el siguiente enlace</a>.</p>
+<p>¡Continuemos!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Configura las cargas útiles y los servicios" duration="0">
+        <p>En este paso, definiremos la carga útil (payload) que deberíamos esperar alimentar a nuestra interfaz de usuario después de que Gemini identifique nuestra imagen.</p>
+<p>Para esto, crearemos una clase de modelo Dart llamada <strong>ImageResultPayload</strong>. Esta clase encapsulará dos propiedades simples:</p>
+<ul>
+<li>una propiedad de tipo String llamada <strong>name</strong> que contendrá el nombre de la imagen identificada.</li>
+<li>una propiedad de tipo <strong>Uint8List</strong> llamada <strong>imgBytes</strong>, que contendrá la imagen representada como una secuencia de bytes que usamos tanto para enviarla a Gemini (como parte de un prompt multimodal), como para mostrarla y validarla al usuario, obtenida de nuestra superficie del lienzo de pintura.</li>
+</ul>
+<p>Adelante, añade la siguiente clase:</p>
+<pre><code language="language-dart" class="language-dart">class ImageResultPayload {
+  final String name;
+  final Uint8List imgBytes;
+
+  const ImageResultPayload({
+    required this.name,
+    required this.imgBytes,
+  });
+}
+
+</code></pre>
+<p>Como de costumbre, añadamos un tipo de proveedor correspondiente <strong>StateProvider</strong> para que podamos mantener una referencia de este <strong>ImageResultPayload</strong> y que los widgets que escuchan puedan reaccionar a los cambios en el estado de este proveedor, así:</p>
+<pre><code language="language-dart" class="language-dart">// añade esto junto con tus otros proveedores
+
+final imageResultNotifier = StateProvider&lt;ImageResultPayload?&gt;((ref) =&gt; null);
+
+</code></pre>
+<h2 is-upgraded>Añade el GeminiPaintingService</h2>
+<p>Creemos una clase de servicio que encapsulará la funcionalidad de validar la imagen dibujada en la superficie de dibujo, así como otras funcionalidades.</p>
+<p>Comienza creando una clase llamada <strong>GeminiPaintingService</strong>; añade una referencia a un <strong>Ref</strong> de Riverpod para que podamos localizar otros servicios y obtener sus datos para ensamblar una carga útil multimodal que enviar a Gemini.</p>
+<p>Adelante, toma el código stub a continuación:</p>
+<pre><code language="language-dart" class="language-dart">class GeminiPaintingService {
+
+  final Ref ref;
+  const GeminiPaintingService(this.ref);
+
+  // EL RESTO DEL CÓDIGO IRÁ AQUÍ
+}
+
+</code></pre>
+<p>Dentro de nuestra clase recién añadida <strong>GeminiPaintingService</strong>, añade un método llamado <strong>validatePicture()</strong>, que encapsulará la siguiente funcionalidad:</p>
+<ul>
+<li>obtener los bytes de la imagen de la superficie de dibujo llamando a <code>ref.read(painterControllerProvider).getImageBytes()</code></li>
+<li>acceder a Gemini llamando al SDK de Firebase AI Logic para Flutter usando la llamada <strong>FirebaseAI.googleAI</strong> y obteniendo una instancia de <strong>GenerativeModel</strong>. Le pasaremos tanto la imagen como un prompt apropiado que proporcione instrucciones sobre cómo proceder y qué esperar de ella.</li>
+<li>desde la instancia de <strong>GenerativeModel</strong> llamada <strong>googleAIInstance</strong>, llama al método <strong>googleAIInstance.generativeModel()</strong> y proporciona una <strong>GenerationConfig</strong> para suministrar un <strong>responseMimeType</strong> y un <strong>responseSchema</strong> para forzar cuál debería ser la salida esperada de Gemini. Observa cómo en el prompt y el esquema esperamos una propiedad llamada <strong>imagenDibujada</strong> que debería contener el nombre de la imagen que Gemini adivinó que era.</li>
+<li>ensamblar un mensaje de contenido de varias partes, que contenga tanto el prompt como una parte TextPart, y una parte DataPart. La parte <strong>InlineDataPart</strong> se utiliza para enviar contenido que no sea texto, y encapsulará los bytes de la imagen a enviar a Gemini, donde especificamos que el mimeType sea image/png.</li>
+<li>parsear la respuesta devuelta por Gemini extrayendo la propiedad en cuestión (<strong>imagenDibujada</strong>) de la salida de Gemini.</li>
+<li>notificar a la interfaz de usuario para que muestre la respuesta obtenida a través de ref.read(imageResultNotifier.notifier).state configurándola al objeto ImageResultPayload ensamblado, que debería contener tanto el nombre adivinado como la imagen enviada.</li>
+</ul>
+<p>Añade el siguiente método dentro de nuestra clase de servicio, así:</p>
+<pre><code language="language-dart" class="language-dart">// dentro de la clase GeminiPaintingService,
+// añade el siguiente método:
+
+Future&lt;void&gt; validatePicture() async {
+
+  try {
+    
+    // recolecta la imagen dibujada como una secuencia de bytes
+    Uint8List imgBytes = ref.read(painterControllerProvider).getImageBytes()!;
+
+    // crea una instancia tipo GenerativeModel a traves del Firebase AI Logic SDK
+    // especificando el tipo de modelo y el tipo de respuesta esperada de Gemini
+    final googleAIInstance = FirebaseAI.googleAI(auth: FirebaseAuth.instance);
+    GenerativeModel model = googleAIInstance.generativeModel(
+      model: &#39;gemini-2.0-flash&#39;,
+      generationConfig: GenerationConfig(
+        responseMimeType: &#39;application/json&#39;,
+        responseSchema: Schema.object(
+          properties: {&#34;imagenDibujada&#34;: Schema.string()},
+        ),
+      ),
+    );
+
+    // crea un mensaje de contenido de varias partes,
+    // que contenga un TextPart y un InlineDataPart, con un mimeType de &#39;image/png&#39;
+    final content = Content.multi([
+      // text part (prompt)
+      TextPart(&#39;&#39;&#39;
+        Eres un jugador de Pictionary. Dada la imagen proporcionada, 
+        identifica su contenido y responde en formato JSON con las siguientes propiedades:
+        {
+          &#34;imagenDibujada&#34;: el nombre de la imagen dibujada
+        }
+        &#39;&#39;&#39;),
+
+      // image part
+      InlineDataPart(&#39;image/png&#39;, imgBytes),
+    ]);
+
+    var response = await model.generateContent([content]);
+    var jsonPayload = json.decode(response.text!);
+    ref.read(imageResultNotifier.notifier).state = ImageResultPayload(
+      name: jsonPayload[&#39;imagenDibujada&#39;],
+      imgBytes: imgBytes,
+    );
+  } on Exception catch (e) {
+    debugPrint(e.toString());
+  }
+}
+
+</code></pre>
+<p>Dentro de esta misma clase, añade un método adicional llamado <strong>clear</strong> que maneje la limpieza de la superficie de dibujo y reinicie el proveedor <strong>imageResultNotifierProvider</strong>, así:</p>
+<pre><code language="language-dart" class="language-dart">void clear() {
+  ref.read(painterControllerProvider).clearContent(clearColor: Colors.white);
+  ref.read(imageResultNotifier.notifier).state = null;
+}
+
+</code></pre>
+<p>Con eso en su lugar, añadamos el proveedor correspondiente para que podamos localizar este servicio desde nuestros widgets interesados y así acceder a esta funcionalidad.</p>
+<pre><code language="language-dart" class="language-dart">// añade esto junto con nuestros otros proveedores disponibles
+
+final paintingServiceProvider = Provider&lt;GeminiPaintingService&gt;((ref) {
+  return GeminiPaintingService(ref);
+});
+
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Añade el widget PaintingValidator" duration="0">
+        <p class="image-container"><img alt="App" src="img/7eeb8093e4854ac4.png"></p>
+<p>Añadamos el widget donde el usuario verá la respuesta de Gemini al validar la imagen que se le proporcionó.</p>
+<p>Comienza añadiendo el nombre del widget stub de nuevo dentro de nuestro widget <strong>GeminiPictionaryHome</strong>, dentro de su hijo <strong>Column</strong>, debajo de los existentes <strong>PaintingValidationControls</strong>, así:</p>
+<pre><code language="language-dart" class="language-dart">// dentro de la Columna, debajo de PaintingValidationControls,
+// añade este fragmento de código:
+
+PaintingValidator(),
+
+</code></pre>
+<p>Vamos a dar forma a este widget.</p>
+<p>Nuestro widget <strong>PaintingValidator</strong> encapsula la siguiente funcionalidad:</p>
+<ul>
+<li>Este widget extiende <strong>ConsumerWidget</strong> para que podamos escuchar los cambios en el proveedor <strong>StateNotifier</strong> llamado <strong>imageResultNotifier</strong>.</li>
+<li>Si el resultado de la imagen es nulo, mostrar un widget vacío.</li>
+<li>De lo contrario, devolveremos un widget que contiene lo siguiente:<ul>
+<li>una <strong>Row</strong> de widgets</li>
+<li>el primer widget debe ser un widget <strong>Image</strong>, usando su método <strong>memory</strong> para que pueda ingerir la propiedad <strong>imgBytes</strong> del valor del resultado de la imagen</li>
+<li>algo de espaciado intermedio</li>
+<li>un widget <strong>Column</strong> que contenga varios widgets <strong>Text</strong>, uno de ellos consumiendo la propiedad <strong>name</strong> del valor del resultado de la imagen</li>
+</ul>
+</li>
+</ul>
+<pre><code language="language-dart" class="language-dart">class PaintingValidator extends ConsumerWidget {
+  const PaintingValidator({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final imgPayload = ref.watch(imageResultNotifier);
+    
+    if (imgPayload == null) {
+      return const SizedBox.shrink();
+    }
+
+    return Container(
+      margin: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          Image.memory(imgPayload.imgBytes,
+            width: 200,
+            height: 200,
+          ),
+          const SizedBox(width: 24),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(&#39;Imagen validada:&#39;, style: TextStyle(fontSize: 20, color: Colors.purpleAccent),),
+                Text(imgPayload.name, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+</code></pre>
+<p>Aún no verás nada, ya que nada está activando la validación ni limpiando la superficie de dibujo. Conectemos esa funcionalidad.</p>
+<h2 is-upgraded>Conectar la funcionalidad del servicio de pintura de Gemini</h2>
+<p>Volvamos a nuestro widget creado anteriormente llamado <strong>PaintingValidationControls</strong>. Localiza el primer widget ElevatedButton.icon con la etiqueta <strong>Validar Imagen</strong>, y reemplaza su evento <strong>onPressed</strong> con el siguiente fragmento de código:</p>
+<pre><code language="language-dart" class="language-dart">// reemplaza el evento onPressed por el siguiente código
+// para el botón &#34;Validar Imagen&#34;:
+
+onPressed: () async {
+  await ref.read(paintingServiceProvider).validatePicture();
+},
+
+</code></pre>
+<p>El fragmento de código anterior utiliza el proveedor <strong>paintingServiceProvider</strong> y su funcionalidad <strong>validatePicture</strong>, y al tocarlo el usuario, procede a realizar la validación por nosotros.</p>
+<p>Continúa y localiza el segundo <strong>ElevatedButton.icon</strong> con la etiqueta <strong>Borrar</strong>, y reemplaza su evento <strong>onPressed</strong> con el siguiente fragmento de código:</p>
+<pre><code language="language-dart" class="language-dart">// reemplaza el evento onPressed por el siguiente código
+// para el botón &#34;Borrar&#34;:
+onPressed: () async {
+  ref.read(paintingServiceProvider).clear();
+}, 
+
+</code></pre>
+<p>Al igual que el botón de arriba, este aprovecha el proveedor <strong>paintingServiceProvider</strong> y su funcionalidad <strong>clear</strong>, la cual, al tocarla el usuario, limpia la superficie de dibujo y restablece el proveedor del resultado de la imagen, así de simple.</p>
+<p>Ahora, reconstruye toda la aplicación y probemos tus habilidades de dibujo.</p>
+<p>Intenta dibujar algo (nada demasiado elaborado), por ejemplo, un coche. Haz clic en el botón <strong>Validar Imagen</strong>. Espera un poco hasta que Gemini responda. En la parte inferior de la pantalla deberías ver un contenedor mostrando el mismo coche que dibujaste, seguido de una etiqueta que dice &#34;Imagen Validada&#34;, y la palabra &#34;carro&#34; debajo.</p>
+<p class="image-container"><img alt="App" src="img/e91b5ea81a8c84a6.gif"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="(OPCIONAL) Toques Finales" duration="0">
+        <p>¡Hasta ahora tenemos una aplicación web Flutter estilo Pictionary completamente funcional!</p>
+<p>Puedes seguir añadiendo otras funcionalidades como:</p>
+<ul>
+<li>deshabilitar el botón &#34;Validate Picture&#34; si no se ha dibujado ninguna imagen</li>
+<li>evitar la sobrecarga de llamadas a Gemini (sí, eso es posible) implementando una función de debounce, entre otras cosas.</li>
+</ul>
+<p>Solo añadiré una pequeña cosa al <strong>PaintingValidator</strong>, ya que me gustaría que se deslizara hacia arriba usando una transición animada gracias al paquete <a href="https://pub.dev/packages/flutter_animate" target="_blank">flutter_animate</a>. Debes instalar este paquete con el comando:</p>
+<pre><code language="language-dart" class="language-dart">flutter pub add flutter_animate
+
+</code></pre>
+<p>Al widget <strong>Container</strong> que se devuelve dentro del método <strong>build</strong> de <strong>PaintingValidator</strong>, simplemente añade el método <strong>animate()</strong>, que le da a cualquier widget capacidades de animación, seguido de una llamada al método <strong>slideY</strong>, ya que queremos que se deslice hacia arriba, usando una curva ease-in-out, una duración de medio segundo, y que comience una unidad por debajo de su posición original.</p>
+<p>Añade el siguiente código al final del <strong>Container</strong>, así:</p>
+<pre><code language="language-dart" class="language-dart">// al final del Container en el widget PaintingValidator,
+// adjunta esta llamada
+
+return Container(
+ // resto del código aquí
+).animate()
+.slideY(
+  begin: 1, end: 0,
+  curve: Curves.easeInOut,
+  duration: 0.5.seconds,
+);
+
+</code></pre>
+<p>Al hacer esto, estamos añadiendo un poco de estilo y dinamismo a este widget, permitiendo una especie de comportamiento similar a un &#34;toast&#34; (notificación emergente) a medida que el resultado llega desde Gemini.</p>
+<p>Si añadiste ese fragmento de código correctamente, deberías obtener el siguiente comportamiento:</p>
+<p class="image-container"><img alt="App" src="img/65027ce7dae49b78.gif"></p>
+<p>¡La aplicación se ve realmente bien y es completamente funcional! Me encanta cómo podemos aprovechar el poder de Gemini para construir aplicaciones donde Gemini nos proporciona los datos que necesitamos: ¡todo lo que necesitamos es pedírselo, y listo!</p>
+<p>Si llegaste hasta este paso, felicidades por haberlo logrado. ¡Espero que hayas aprendido una o dos cosas sobre Flutter y cómo potenciar tus aplicaciones web de Flutter con el poder de la IA!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Cierre / Resumen" duration="0">
+        <p>En este codelab, logramos lo siguiente:</p>
+<ul>
+<li>Creamos una aplicación web Flutter</li>
+<li>Establecimos las bases de la gestión de estado para la misma</li>
+<li>Implementamos Riverpod como nuestra estrategia predeterminada de gestión de estado para la aplicación web</li>
+<li>Utilizamos Provider, StateProvider, StateNotifierProvider, ConsumerWidget de Riverpod</li>
+<li>Utilizamos Firebase Studio para construir nuestra aplicación</li>
+<li>Creamos un proyecto de Firebase y habilitamos la funcionalidad de Lógica de IA</li>
+<li>Implementamos Gemini a través del SDK de Firebase AI Logic para Flutter y ensamblamos un prompt de contenido de varias partes para enviarlo a Gemini y aprovechar sus capacidades multimodales para que adivine una imagen dibujada que se le proporcionó.</li>
+<li>¡Nos divertimos en el camino construyendo interfaces de usuario geniales en Flutter!</li>
+</ul>
+<h2 is-upgraded>¡No olvides seguirme en mis redes sociales!</h2>
+<ul>
+<li>En Twitter (<a href="https://www.twitter.com/drcoderz" target="_blank">@drcoderz</a>)</li>
+<li>En YouTube (<a href="https://www.youtube.com/channel/UCKsp3r1ERjCpKJtD2n5WtPg" target="_blank">Roman Just Codes</a>)</li>
+<li>En mi <a href="https://romanjustcodes.web.app/" target="_blank">portafolio personal</a></li>
+<li>En <a href="https://medium.com/@romanejaquez" target="_blank">Medium</a></li>
+<li>En <a href="https://www.linkedin.com/in/roman-jaquez-8941a424/" target="_blank">LinkedIn</a></li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Código Completo" duration="0">
+        <p>Aquí tienes el código completo para este laboratorio (disponible como un <a href="https://gist.github.com/romanejaquez/0317cb3f930181fe9018831b4a4e8ea7" target="_blank">Gist público</a>), en caso de que te hayas quedado atrás o no hayas podido hacer que el tuyo funcione por alguna razón. ¡Disfrútalo!</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/codelab-elements-tmp/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/codelab-elements-tmp/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/codelab-elements-tmp/prettify.js"></script>
+  <script src="https://storage.googleapis.com/codelab-elements-tmp/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>
